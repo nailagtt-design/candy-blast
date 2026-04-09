@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candy Blast</title><style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff9ecf,#ffd6a5);
+text-align:center;
+margin:0;
+padding:0;
+}
+
+h1{
+color:white;
+margin-top:20px;
+}
+
+#score{
+background:white;
+display:inline-block;
+padding:8px 20px;
+border-radius:20px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.grid{
+width:320px;
+height:320px;
+display:flex;
+flex-wrap:wrap;
+margin:0 auto;
+background:#fff;
+border-radius:15px;
+padding:5px;
+}
+
+.grid div{
+width:40px;
+height:40px;
+}
+
+button{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+border-radius:20px;
+background:#ff4d7e;
+color:white;
+font-weight:bold;
+}
+</style></head><body><h1>🍬 Candy Blast</h1>
+<div id="score">Score: 0</div><div class="grid"></div><button onclick="location.reload()">Restart</button>
+
+<script>
+const grid = document.querySelector('.grid')
+const scoreDisplay = document.getElementById('score')
+const width = 8
+const squares = []
+let score = 0
+
+const candyColors = [
+'url(https://i.imgur.com/1.png)',
+'url(https://i.imgur.com/2.png)',
+'url(https://i.imgur.com/3.png)',
+'url(https://i.imgur.com/4.png)',
+'url(https://i.imgur.com/5.png)'
+]
+
+function createBoard(){
+for(let i=0;i<width*width;i++){
+const square = document.createElement('div')
+square.setAttribute('draggable', true)
+square.setAttribute('id', i)
+let randomColor = Math.floor(Math.random()*candyColors.length)
+square.style.backgroundImage = candyColors
